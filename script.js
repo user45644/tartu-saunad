@@ -1,59 +1,63 @@
 const saunas = [
   {
     name: "Anne Saun",
-    type: "avalik",
-    address: "Anne tn 44, Tartu",
-    price: "Hind puudub — küsi",
-    url: "https://www.infoabi.ee/company/anne-saun/77001010",
-    image: "https://www.tartusport.ee/wp-content/uploads/2018/01/anne-saun-1200x800.jpg"
+    type: "Avalik",
+    category: "avalik",
+    address: "Anne tn 65c, Tartu",
+    price: "6,70 € (N) · 7,20 € (R–P)",
+    note: "Täiskasvanu pilet; muud piletid ja erasauna hinnad kodulehel.",
+    url: "https://www.annesaun.ee/",
+    priceUrl: "https://www.annesaun.ee/hinnakiri/",
+    image: "https://www.tartusport.ee/wp-content/uploads/2018/01/anne-saun-1200x800.jpg",
+    imageAlt: "Anne Saun"
   },
   {
     name: "Aura Keskus",
-    type: "avalik",
+    type: "Saunakeskus",
+    category: "avalik",
     address: "Turu tn 10, Tartu",
-    price: "al. 16 €",
+    price: "14–28 €",
+    note: "Saunapileti hind sõltub nädalapäevast ja kellaajast; vaata hinnakirja.",
     url: "https://aurakeskus.ee/saunakeskus/",
-    image: "https://www.aurakeskus.ee/wp-content/uploads/2022/10/aura-saunakeskus6.jpg"
-  },
-  {
-    name: "Hotell Tartu",
-    type: "avalik",
-    address: "Soola tn 3, Tartu",
-    price: "12 € / õhtusaun",
-    url: "https://tartuhotell.ee/saunakeskus/",
-    image: "https://tartuhotell.ee/wp-content/uploads/2020/02/saunakeskus-lava-mullivannid.jpg"
-  },
-  {
-    name: "Raadimõisa Hotell",
-    type: "privaatne",
-    address: "Mõisavärava 1, Vahi",
-    price: "100 € / esimene tund",
-    url: "https://raadihotell.ee/saun/",
-    image: "https://www.raadihotell.ee/wp-content/uploads/2022/12/privaatsaun_raadimoisa_hotell.jpg"
-  },
-  {
-    name: "RendiPidu",
-    type: "rent",
-    address: "Laanelille 10, Tartu",
-    price: "al. 60 €",
-    url: "https://www.rendipidu.ee/",
-    image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80"
-  },
-  {
-    name: "Spauna",
-    type: "privaatne",
-    address: "Riia 140, Tartu",
-    price: "Küsi pakkumist",
-    url: "https://spauna.ee/",
-    image: "https://spauna.ee/wp-content/uploads/2021/05/galerii-11.jpg"
+    priceUrl: "https://www.aurakeskus.ee/hinnakiri/uldhinnakiri/",
+    image: "https://www.aurakeskus.ee/wp-content/uploads/2022/10/aura-saunakeskus6.jpg",
+    imageAlt: "Aura Keskuse saunakeskus"
   },
   {
     name: "V Spa",
-    type: "avalik",
+    type: "Saunakeskus",
+    category: "avalik",
     address: "Riia tn 2, Tartu",
-    price: "al. 20 € / 4h",
+    price: "14–28 €",
+    note: "Saunakeskuse pääsme hind sõltub valitud paketist ja ajast; kontrolli hinnakirja.",
     url: "https://vspa.ee/",
-    image: "https://vspa.ee/wp-content/uploads/2022/08/saunamaailm-leilisaun-2.jpg"
+    priceUrl: "https://vspa.ee/hinnakiri/",
+    image: "https://vspa.ee/wp-content/uploads/2022/08/saunamaailm-leilisaun-2.jpg",
+    imageAlt: "V Spa saunamaailm"
+  },
+  {
+    name: "Tartu Hotelli saunakeskus",
+    type: "Saunakeskus",
+    category: "avalik",
+    address: "Soola tn 3, Tartu",
+    price: "Hind küsi hotellist",
+    note: "Hotelli lehe järgi on võimalik külastada õhtusauna; hind pole veebilehel selgelt avaldatud.",
+    url: "https://tartuhotell.ee/saunakeskus/",
+    priceUrl: "https://tartuhotell.ee/saunakeskus/",
+    image: "https://tartuhotell.ee/wp-content/uploads/2020/02/saunakeskus-lava-mullivannid.jpg",
+    imageAlt: "Tartu Hotelli saunakeskus"
+  },
+  {
+    name: "Salumetsa Saunamaja",
+    type: "Saunamaja",
+    category: "privaatne",
+    address: "Tartu lähedal, täpne asukoht broneerimisel",
+    price: "Alates 30 € / inimene / öö",
+    note: "Veebilehel on toodud ka terve maja hind 320 € / öö; kontrolli tingimusi otse.",
+    url: "https://salumetsa.ee/",
+    priceUrl: "https://salumetsa.ee/",
+    image: null,
+    imageAlt: "Salumetsa Saunamaja pildid vaata kodulehelt"
   }
 ];
 
@@ -63,27 +67,32 @@ const noResults = document.querySelector("#noResults");
 let activeFilter = "all";
 
 function renderSaunas() {
-  const query = searchInput.value.trim().toLowerCase();
+  const query = searchInput.value.trim().toLocaleLowerCase("et");
   const visible = saunas.filter((sauna) => {
-    const matchesFilter = activeFilter === "all" || sauna.type === activeFilter;
-    const matchesSearch = `${sauna.name} ${sauna.address}`.toLower
-    case().includes(query);
+    const matchesFilter = activeFilter === "all" || sauna.category === activeFilter;
+    const matchesSearch = `${sauna.name} ${sauna.address} ${sauna.type}`
+      .toLocaleLowerCase("et")
+      .includes(query);
     return matchesFilter && matchesSearch;
   });
 
   cards.innerHTML = visible.map((sauna) => `
     <article class="card">
-      <img class="card-image" src="${sauna.image}" alt="${sauna.name}" loading="lazy">
+      ${sauna.image
+        ? `<img class="card-image" src="${sauna.image}" alt="${sauna.imageAlt}" loading="lazy">`
+        : `<a class="card-image-placeholder" href="${sauna.url}" target="_blank" rel="noopener noreferrer">Vaata fotosid kodulehelt ↗</a>`}
       <div class="card-body">
         <div class="card-top">
           <h3>${sauna.name}</h3>
           <span class="type">${sauna.type}</span>
         </div>
         <p class="address">${sauna.address}</p>
+        <p class="sauna-note">${sauna.note}</p>
         <div class="card-bottom">
-          <div class="price">Algab hinnast <strong>${sauna.price}</strong></div>
-          <a class="card-link" href="${sauna.url}" target="_blank" rel="noopener noreferrer" aria-label="Vaata ${sauna.name} veebis">↗</a>
+          <div class="price">Hind <strong>${sauna.price}</strong></div>
+          <a class="card-link" href="${sauna.priceUrl}" target="_blank" rel="noopener noreferrer" aria-label="Vaata ${sauna.name} hinnainfot">€</a>
         </div>
+        <a class="official-link" href="${sauna.url}" target="_blank" rel="noopener noreferrer">Ametlik veebileht ↗</a>
       </div>
     </article>
   `).join("");
