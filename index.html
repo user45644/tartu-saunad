@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="et">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tartu maakonna saunad, hinnad ja kontaktid ühel lehel.">
+  <title>Tartu Saunad — saunaelamused Tartumaal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav container" aria-label="Põhinavigatsioon">
+      <a class="brand" href="#">SAUNA<span>MAP</span></a>
+      <a class="nav-link" href="#kohad">Kõik saunad <span>↗</span></a>
+    </nav>
+
+    <div class="hero-inner container">
+      <div>
+        <p class="eyebrow">TARTUMAA SAUNAJUHEND</p>
+        <h1>Leia oma<br><em>ideaalne sauna.</em></h1>
+      </div>
+      <div class="hero-aside">
+        <p>Avasta ajaloolised, kaasaegsed ja privaatsetes saunad Tartumaal.</p>
+        <a class="scroll-link" href="#kohad">Vaata asutusi <span>↓</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="directory" id="kohad">
+      <div class="container">
+        <div class="directory-head">
+          <div>
+            <p class="eyebrow dark">KAIDUSTUS</p>
+            <h2>Saunad Tartumaal</h2>
+          </div>
+          <label class="search">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="Otsi saunalist" aria-label="Otsi saunasid">
+          </label>
+        </div>
+
+        <div class="filters" id="filters" aria-label="Sauna tüübid">
+          <button class="filter active" data-filter="all">Kõik</button>
+          <button class="filter" data-filter="avalik">Avalik</button>
+          <button class="filter" data-filter="privaatne">Privaatne</button>
+          <button class="filter" data-filter="rent">Rent</button>
+        </div>
+
+        <div class="cards" id="cards"></div>
+        <p class="no-results" id="noResults" hidden>Ühtegi saunu ei leitud.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <strong>SAUNAMAP</strong>
+      <p>Hinnad võivad muutuda — kontrolli alati saunakompleksi kodulehel.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
